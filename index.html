@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Avant-première Ma Bimbo</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css?family=Vibur:400" rel="stylesheet" type="text/css">
+
+</head>
+
+<!-- SPLASH SCREEN -->
+<div id="splashScreen">
+  <div class="container">
+    <h1 class="neonText">Satis<br>Production</h1>
+    <img id="splashImage" src="bimbo.png" alt="Bimbo" class="splash-image">
+    <div id="emojiContainer"></div>
+
+  </div>
+</div>
+
+<script>
+  window.addEventListener("load", function () {
+    const splash = document.getElementById("splashScreen");
+    const splashImage = document.getElementById("splashImage");
+    const neonText = document.querySelector(".neonText");
+
+    // Étape 1 : Affiche juste le texte "Satis Production" (déjà affiché par défaut)
+
+    // Étape 2 : Après 2.5s, cache le texte néon
+    setTimeout(() => {
+      neonText.style.display = "none";
+    }, 3000);
+
+    // Étape 3 : Après avoir caché le texte, montre l’image en fondu
+    setTimeout(() => {
+      splashImage.style.opacity = 1;
+    }, 3100); // petit délai après disparition
+
+    // Étape 4 : Après encore 2.5s, faire disparaître l’image en fondu
+    setTimeout(() => {
+      splashImage.style.opacity = 0;
+    }, 6000);
+
+    // Étape 5 : Supprimer tout le splash screen
+    setTimeout(() => {
+      splash.style.display = "none";
+    }, 7400);
+  });
+</script>
+
+<script>
+  const emojis = ["💋", "🍆", "❤️‍🔥", "🔞", "😈", "🏳️‍🌈", "💖"];
+  const emojiContainer = document.getElementById("emojiContainer");
+  
+
+  function createFloatingEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("floating-emoji");
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    const leftSide = Math.random() < 0.5;
+const offset = Math.random() * 20 + 2; // 2% à 22%
+emoji.style.left = leftSide ? offset + "%" : (100 - offset) + "%";
+
+    emoji.style.top = Math.random() * 80 + 10 + "%"; // position verticale de départ
+
+    emojiContainer.appendChild(emoji);
+
+    setTimeout(() => {
+      emoji.remove(); // nettoyage après animation
+    }, 9000);
+  }
+
+  // Lancer un emoji toutes les 300ms pendant le splash
+  const emojiInterval = setInterval(createFloatingEmoji, 300);
+
+  // Arrêter après 6 secondes (ou adapte au temps de ton splash)
+  setTimeout(() => {
+    clearInterval(emojiInterval);
+  }, 6000);
+</script>
+
+
+
+<body>
+  <div id="container">
+
+    <!-- Bouton girly de départ -->
+    <div id="startButton">Commencer l’avant-première</div>
+
+    <!-- Diaporama Canva en iframe -->
+    <div id="slideshowContainer">
+      <iframe
+        id="canvaFrame"
+        src="https://www.canva.com/design/DAGvWDLmd34/-euLaA76LW-dwvJRclub5A/view?embed"
+        frameborder="0"
+        allowfullscreen
+      ></iframe>
+      <div id="clickToContinue">🎀</div>
+    </div>
+
+    <!-- Bouton pour lancer le compte à rebours -->
+    <div id="countdownButton">Lancer le compte à rebours</div>
+
+    <!-- Compte à rebours -->
+    <div id="countdown"></div>
+
+    <!-- Vidéo YouTube plein écran -->
+    <div id="videoContainer">
+      <iframe
+        id="video"
+        src=""
+        frameborder="0"
+        allow="autoplay; fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <canvas id="confettiCanvas"></canvas>
+  </div>
+
+   <!-- JS-CONFETTI (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+  <script src="script.js"></script>
+
+  <script src="canvas-confetti.min.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+document.addEventListener("mousemove", (e) => {
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.style.left = `${e.clientX}px`;
+  sparkle.style.top = `${e.clientY}px`;
+  document.body.appendChild(sparkle);
+
+  setTimeout(() => {
+    sparkle.remove();
+  }, 1000);
+});
+</script>
+
+<script>
+document.addEventListener("click", function(e) {
+  for (let i = 0; i < 5; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = `${e.clientX}px`;
+    heart.style.top = `${e.clientY}px`;
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 1000);
+  }
+});
+</script>
+
+<style>
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: heart-fade 1s ease-out forwards;
+  pointer-events: none;
+  z-index: 9999;
+}
+@keyframes heart-fade {
+  0% {
+    transform: scale(2) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.5) translateY(-50px);
+    opacity: 0;
+  }
+}
+.heart::before {
+  content: "💖";
+}
+</style>
+<script src="https://cdn.jsdelivr.net/gh/loktar00/JQuery-Snowfall/jquery.snowfall.min.js"></script>
+<script>
+  setInterval(() => {
+    snowfall.snow(document.body, {
+      flakeCount: 1,
+      maxSize: 12,
+      minSize: 5,
+      round: true,
+      shadow: true,
+      color: '#ffffff'
+    });
+  }, 3000); // Toutes les 15s une "étoile filante"
+</script>
+
+<link rel="stylesheet" href="https://unpkg.com/nprogress/nprogress.css" />
+<script src="https://unpkg.com/nprogress/nprogress.js"></script>
+<script>
+  NProgress.start();
+  window.addEventListener("load", () => NProgress.done());
+</script>
+
+</body>
+
